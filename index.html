@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HTML Practice Editor</title>
+<style>
+  :root { font-family: system-ui, sans-serif; color-scheme: light; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #f4f6fa; color: #172235; }
+  header { padding: 1rem 1.25rem; background: #17365d; color: white; }
+  h1 { font-size: 1.3rem; margin: 0 0 .25rem; }
+  header p { margin: 0; font-size: .9rem; }
+  main { padding: 1rem; max-width: 1600px; margin: auto; }
+  .toolbar { display: flex; flex-wrap: wrap; gap: .6rem; align-items: center; margin-bottom: .75rem; }
+  button { background: #1258a5; color: white; border: 0; border-radius: 5px; padding: .65rem 1rem; font: inherit; cursor: pointer; }
+  button:hover { background: #0b417d; }
+  button:focus-visible, textarea:focus-visible { outline: 3px solid #e49c28; outline-offset: 2px; }
+  .note { color: #42536a; font-size: .85rem; }
+  .workspace { display: grid; grid-template-columns: 1fr 1fr; gap: .8rem; }
+  .panel { display: flex; flex-direction: column; min-width: 0; background: white; border: 1px solid #cbd4e0; border-radius: 6px; overflow: hidden; }
+  .panel label, .panel h2 { font-size: 1rem; font-weight: 650; margin: 0; padding: .65rem .8rem; background: #e8eef6; }
+  textarea { width: 100%; min-height: 68vh; resize: vertical; padding: .8rem; border: 0; font: 14px/1.5 ui-monospace, SFMono-Regular, Consolas, monospace; tab-size: 2; }
+  iframe { display: block; width: 100%; min-height: 68vh; border: 0; background: white; }
+  #status { font-size: .85rem; }
+  @media (max-width: 760px) { .workspace { grid-template-columns: 1fr; } textarea, iframe { min-height: 45vh; } }
+</style>
+</head>
+<body>
+<header><h1>HTML, CSS &amp; JavaScript Practice Editor</h1><p>Edit your code, then select Run to see the result.</p></header>
+<main>
+  <div class="toolbar">
+    <button id="run" type="button">Run code</button>
+    <button id="reset" type="button">Restore starter code</button>
+    <span id="status" role="status" aria-live="polite">Ready.</span>
+  </div>
+  <div class="workspace">
+    <section class="panel"><label for="code">HTML source (including CSS and JavaScript)</label><textarea id="code" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off"></textarea></section>
+    <section class="panel"><h2>Preview</h2><iframe id="preview" title="Code preview" sandbox="allow-scripts allow-modals" referrerpolicy="no-referrer"></iframe></section>
+  </div>
+  <p class="note">Changes in the editor are not automatically saved. Copy your final code into your Canvas answer before submitting. The preview runs in a restricted frame; browser storage is intentionally unavailable in this safe mode.</p>
+</main>
+<script>
+(() => {
+  'use strict';
+  const starter = `<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>My Web Page</title>
+  <style>
+    body { font-family: Arial, sans-serif; padding: 20px; }
+  </style>
+</head>
+<body>
+  <h1>Hello!</h1>
+  <p>Edit this page and click Run code.</p>
+  <button id="hello">Click me</button>
+  <script>
+    document.getElementById("hello").addEventListener("click", () => {
+      alert("JavaScript works!");
+    });
+  <\/script>
+</body>
+</html>`;
+  const code = document.getElementById('code');
+  const preview = document.getElementById('preview');
+  const status = document.getElementById('status');
+  code.value = starter;
+  function run() {
+    preview.srcdoc = code.value;
+    status.textContent = 'Preview updated.';
+  }
+  document.getElementById('run').addEventListener('click', run);
+  document.getElementById('reset').addEventListener('click', () => {
+    if (!confirm('Replace your edits with the starter code?')) return;
+    code.value = starter;
+    run();
+  });
+  code.addEventListener('keydown', e => {
+    if (e.key === 'Tab') {
+      e.preventDefault();
+      const a = code.selectionStart, b = code.selectionEnd;
+      code.setRangeText('  ', a, b, 'end');
+    }
+  });
+  run();
+})();
+</script>
+</body>
+</html>
