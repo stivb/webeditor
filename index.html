@@ -31,7 +31,7 @@
 <main>
   <div class="toolbar">
     <button id="run" type="button">Refresh</button>
-    <button id="reset" type="button">Restore starter code</button>
+    <button id="reset" type="button">Copy Code</button>
     <span id="status" role="status" aria-live="polite">Ready.</span>
   </div>
   <div class="workspace">
@@ -73,9 +73,7 @@
   }
   document.getElementById('run').addEventListener('click', run);
   document.getElementById('reset').addEventListener('click', () => {
-    if (!confirm('Replace your edits with the starter code?')) return;
-    code.value = starter;
-    run();
+    navigator.clipboard.writeText(code.innerText);
   });
   code.addEventListener('keydown', e => {
     if (e.key === 'Tab') {
