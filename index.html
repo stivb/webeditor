@@ -31,7 +31,7 @@
 <main>
   <div class="toolbar">
     <button id="run" type="button">Refresh</button>
-    <button id="copy" type="button">Copy Code</button>
+    <button id="copyBtn" type="button">Copy Code</button>
     <span id="status" role="status" aria-live="polite">Ready.</span>
   </div>
   <div class="workspace">
@@ -72,9 +72,21 @@
     status.textContent = 'Preview updated.';
   }
   document.getElementById('run').addEventListener('click', run);
-  document.getElementById('copy').addEventListener('click', () => {
-    alert("Copied");
+  document.getElementById('copyBtn')addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(code.value);
+      
+      // Optional: Give the user visual feedback
+      const originalText = copyBtn.textContent;
+      copyBtn.textContent = 'Copied!';
+      setTimeout(() => {
+        copyBtn.textContent = originalText;
+      }, 2000);
+    } catch (err) {
+      console.error('Failed to copy text: ', err);
+    }
   });
+  
   code.addEventListener('keydown', e => {
     if (e.key === 'Tab') {
       e.preventDefault();
