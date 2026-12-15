@@ -73,7 +73,6 @@
   }
   document.getElementById('run').addEventListener('click', run);
   document.getElementById('copy').addEventListener('click', () => {
-    navigator.clipboard.writeText(code.innerText);
     alert("Copied");
   });
   code.addEventListener('keydown', e => {
